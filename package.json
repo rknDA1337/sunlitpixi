@@ -1,0 +1,27 @@
+{
+  "name": "sunlit-ink",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PixiJS v8 + @pixi/3d WebGPU-first painterly cel-shaded & Ligne Claire 3D demo",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5175 --strictPort",
+    "build": "npm run check:audio && tsc --noEmit && vite build && node sound/check.mjs --dist && node tools/notices.mjs",
+    "preview": "vite preview --port 4175 --strictPort",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "check:audio": "node sound/check.mjs",
+    "notices": "node tools/notices.mjs --write"
+  },
+  "dependencies": {
+    "@pixi/3d": "^0.1.0",
+    "pixi.js": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.6",
+    "typescript": "^5.9.0",
+    "vite": "^8.3.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PixiJS 3D — WebGPU Showcase</title>
+    <link rel="icon" href="data:," />
+    <link rel="license" href="./NOTICES.txt" />
+  </head>
+  <body class="is-loading">
+    <div id="app"></div>
+    <div id="boot-loader" class="boot-loader" aria-live="polite">
+      <div class="boot-loader-card">
+        <div class="boot-loader-row">
+          <span class="boot-loader-label">Loading</span>
+          <span id="boot-pct" class="boot-loader-pct">0%</span>
+        </div>
+        <div class="boot-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="boot-bar-fill" class="boot-bar-fill"></div>
+        </div>
+        <div id="boot-stage" class="boot-loader-stage">WebGPU</div>
+      </div>
+    </div>
+    <div id="hud-overlay" class="hud-overlay">
+      <div class="hud-pill">
+        <span class="hud-title">PIXI 3D</span>
+        <span id="hud-status" class="hud-status">WebGPU</span>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-trailer" class="hud-btn hud-btn-primary" type="button" title="Play/Stop Firefly Trailer Tour (P)">
+          ▶ Trailer (P)
+        </button>
+        <button id="btn-wipe" class="hud-btn" type="button" title="Trigger Ink/Color Wipe (T)">
+          Ink Wipe (T)
+        </button>
+        <button id="btn-cam" class="hud-btn" type="button" title="Toggle FPS / Free-Fly (V)">
+          Mode: FPS
+        </button>
+        <button id="btn-fullscreen" class="hud-btn" type="button" title="Fullscreen + Keyboard Lock (captures Ctrl+W / Ctrl+Shift+W in Chrome) (Alt+Enter)">
+          ⛶ Fullscreen
+        </button>
+        <div class="hud-slider" id="hud-sens" title="Mouse Look Sensitivity (double-click to reset)">
+          <label for="input-sens" class="hud-slider-label">Sens</label>
+          <input id="input-sens" class="hud-range" type="range" min="0.1" max="3" step="0.05" value="1" aria-label="Mouse Look Sensitivity" />
+          <span id="val-sens" class="hud-slider-val">1.00×</span>
+        </div>
+        <button id="btn-drs" class="hud-btn" type="button" title="Cycle Dynamic Resolution Target FPS (Off / 60 / 90 / 120)">
+          DRS: Off
+        </button>
+        <button id="btn-sound" class="hud-btn" type="button" title="Toggle Sound Effects (N)">
+          Sound: On
+        </button>
+        <button id="btn-music" class="hud-btn" type="button" title="Toggle Optional Background Music (M)">
+          Music: Off (M)
+        </button>
+      </div>
+    </div>
+    <div id="fps-reticle" class="fps-reticle" hidden></div>
+    <div id="fps-prompt" class="fps-prompt" hidden></div>
+    <div id="fps-toast" class="fps-toast" hidden></div>
+    <div id="hud-hint" class="hud-hint">
+      Click to Look · WASD Move · Shift Sprint · Space Jump · C Crouch (Ctrl in Fullscreen) · RMB/Z Zoom · F Swipe · E Chest · V Fly · Alt+Enter Fullscreen · P Trailer · 1-4 Filters · H HUD
+    </div>
+    <div id="webgpu-fallback" class="webgpu-fallback" hidden>
+      <div class="webgpu-card">
+        <h1>WebGPU Required</h1>
+        <p>This interactive showcase is authored as a WebGPU-native PixiJS 3D demo. Please open in a WebGPU-enabled browser (Chrome/Edge 113+).</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

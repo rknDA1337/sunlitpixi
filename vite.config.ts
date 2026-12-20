@@ -1,0 +1,19 @@
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  server: {
+    port: 5175,
+    strictPort: true,
+    watch: {
+      ignored: ['**/public/audio/**'],
+    },
+  },
+  preview: {
+    port: 4175,
+    strictPort: true,
+  },
+  build: {
+    target: 'es2022',
+    sourcemap: false,
+  },
+});
